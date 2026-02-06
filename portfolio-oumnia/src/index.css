@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/* Configuration dial l'alwan o l'fonts */
+:root {
+  --brand-blue: #004a99;
+}
+
+/* Style de base dial l'portfolio */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Custom Scrollbar (Look Institutionnel) */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-100;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brand-blue);
+  @apply rounded-full border-2 border-slate-100;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #003366;
+}
+
+/* Classes utilitaires personnalisées */
+@layer utilities {
+  .text-brand {
+    color: var(--brand-blue);
+  }
+  
+  .bg-brand {
+    background-color: var(--brand-blue);
+  }
+  
+  .border-brand {
+    border-color: var(--brand-blue);
+  }
+
+  /* Effet de brillance pour les cartes projets */
+  .card-shadow {
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  }
+  
+  .card-shadow-hover {
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  }
+}
+
+/* Animation subtile pour le Hero Section */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-hero {
+  animation: fadeIn 0.8s ease-out forwards;
+}
